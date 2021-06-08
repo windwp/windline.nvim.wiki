@@ -9,3 +9,8 @@ Welcome to the windline.nvim wiki!
 
 ![air_line](screenshot/airline_luffy.gif)
 [font](fonts/FiraCodeiCursiveS12-Regular.ttf)
+![simple_comp](screenshot/simple_comp.png)
+![bubble](screenshot/demo_bubble.png)
+![mutlifiletype](screenshot/mutli_filetype.gif)
+![demo_basic](screenshot/demo_basic.gif)
+![demo_basic](screenshot/demo_wave.gif)
