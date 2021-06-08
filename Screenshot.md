@@ -13,4 +13,5 @@ Welcome to the windline.nvim wiki!
 ![bubble](screenshot/demo_bubble.png)
 ![mutlifiletype](screenshot/mutli_filetype.gif)
 ![demo_basic](screenshot/demo_basic.gif)
-![demo_basic](screenshot/demo_wave.gif)
+![demo_wave](screenshot/demo_wave.gif)
+![demo_swap](screenshot/demo_swap.gif)
