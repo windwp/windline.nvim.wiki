@@ -11,6 +11,7 @@ Welcome to the windline.nvim wiki!
 [font](fonts/FiraCodeiCursiveS12-Regular.ttf)
 ![simple_comp](screenshot/simple_comp.png)
 ![bubble](screenshot/demo_bubble.png)
+![bubble2](screenshot/demo_bubble2.png)
 ![mutlifiletype](screenshot/mutli_filetype.gif)
 ![demo_basic](screenshot/demo_basic.gif)
 ![demo_wave](screenshot/demo_wave.gif)
