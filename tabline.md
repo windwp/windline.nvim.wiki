@@ -1,6 +1,8 @@
 ## tabline
 the default theme setup of tabline is similar to nvim-bufferline
+
 ![default](https://github.com/windwp/windline.nvim/wiki/screenshot/default_tabline.png)
+
 ```lua
 windline.setup({
   tabline = {}
@@ -14,27 +16,30 @@ you can change theme by change component in template
 require('windline').setup({
     tabline = {
         template = {
-            select        = {''                           , {'TabSelectionFg' , 'TabSelectionBg'}} ,
-            select_start  = {''                           , {'TabLineBg'      , 'TabSelectionBg'}} ,
-            select_end    = {separator.slant_right .. ' ' , {'TabSelectionBg' , 'TabLineBg'}}      ,
+            -- this only use a highlight color a text will replace by tab name
+            select        = {''                           , {'TabSelectionFg' , 'TabSelectionBg'}},
+            select_start  = {''                           , {'TabLineBg'      , 'TabSelectionBg'}},
+            select_end    = {separator.slant_right .. ' ' , {'TabSelectionBg' , 'TabLineBg'}},
 
-            -- select_fill display on last tab select
-            select_fill   = {separator.slant_right        , {'TabSelectionBg' , 'TabLineFillBg'}}  ,
+            -- select_last display if select tab is a last tab
+            select_last   = {separator.slant_right        , {'TabSelectionBg' , 'TabLineFillBg'}},
 
-            normal        = {''                           , {'TabLineFg'      , 'TabLineBg'}}      ,
-            normal_start  = {' '                          , {'TabLineFg'      , 'TabLineBg'}}      ,
-            normal_end    = {separator.slant_right_thin   , {'TabLineFg'      , 'TabLineBg'}}      ,
 
-            -- normal_select display when a next tab is select
+            -- this only use a highlight color a text will replace by tab name
+            normal        = {''                           , {'TabLineFg'      , 'TabLineBg'}},
+            normal_start  = {' '                          , {'TabLineFg'      , 'TabLineBg'}},
+            normal_end    = {separator.slant_right_thin   , {'TabLineFg'      , 'TabLineBg'}},
+
+            -- normal_select display if a next tab is select
             normal_select = {separator.slant_right .. ' ' , {'TabLineBg','TabSelectionBg' }},
-            -- normal_fill display on last tab
-            normal_fill   = {separator.slant_right        , {'TabLineBg', 'TabLineFillBg' }},
+            -- normal_last display if tab is the last tab
+            normal_last   = {separator.slant_right        , {'TabLineBg', 'TabLineFillBg' }},
         },
     }
 })
 ```
 
-component in template can be a function but it can't return a list
+component in template can be a function (It can't return a group of component)
 
 ```lua
   -- this sample display a total window on that tab end
@@ -73,4 +78,4 @@ require('windline').setup({
 })
 ```
 
-[code_tabline](./lua/wltabline/init.lua)
+[code_tabline](https://github.com/windwp/windline.nvim/blob/master/lua/wltabline/init.lua#L35-L52)
