@@ -1,8 +1,9 @@
 ## tabline
-It display all **tab** not buffer if you are looking to a tab with buffer then use nvim-bufferline.
+
+It display all **Tab** not buffer.
 
 you can customize to any theme.
-the default theme setup of tabline is similar to nvim-bufferline 
+the default theme of tabline is similar to nvim-bufferline 
 
 ![default](https://github.com/windwp/windline.nvim/wiki/screenshot/default_tabline.png)
 
@@ -19,7 +20,7 @@ you can change theme by change component in template
 require('windline').setup({
     tabline = {
         template = {
-            -- this only use a highlight color a text will replace by tab name
+            -- this use a highlight color a text will replace by tab name
             select        = {''                           , {'TabSelectionFg' , 'TabSelectionBg'}},
             select_start  = {''                           , {'TabLineBg'      , 'TabSelectionBg'}},
             select_end    = {separator.slant_right .. ' ' , {'TabSelectionBg' , 'TabLineBg'}},
@@ -41,6 +42,22 @@ require('windline').setup({
     }
 })
 ```
+
+  ![custome 2](https://github.com/windwp/windline.nvim/wiki/screenshot/tabline2.png)
+
+```lua
+        template = {
+            select        = {''                    , {'TabSelectionFg' , 'TabSelectionBg'}} ,
+            select_start  = {separator.slant_left  , {'TabSelectionBg' , 'TabLineFillBg'}}  ,
+            select_end    = {separator.slant_right , {'TabSelectionBg' , 'TabLineFillBg'}}  ,
+            select_last   = {separator.slant_right , {'TabSelectionBg' , 'TabLineFillBg'}}  ,
+            normal        = {''                    , {'TabLineFg'      , 'TabLineBg'}}      ,
+            normal_start  = {separator.slant_left  , {'TabLineBg'      , 'TabLineFillBg'}}  ,
+            normal_end    = {separator.slant_right , {'TabLineBg'      , 'TabLineFillBg'}}  ,
+            normal_last   = {separator.slant_right , {'TabLineBg'      , 'TabLineFillBg' }} ,
+            normal_select = {separator.slant_right , {'TabLineBg'      , 'TabLineFillBg' }} ,
+        },
+````
 
 component in template can be a function (It can't return a group of component)
 
