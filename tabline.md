@@ -1,5 +1,8 @@
 ## tabline
-the default theme setup of tabline is similar to nvim-bufferline
+It display all **tab** not buffer if you are looking to a tab with buffer then use nvim-bufferline.
+
+you can customize to any theme.
+the default theme setup of tabline is similar to nvim-bufferline 
 
 ![default](https://github.com/windwp/windline.nvim/wiki/screenshot/default_tabline.png)
 
