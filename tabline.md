@@ -80,6 +80,7 @@ require('windline').setup({
 ```lua
 -- you can render a list of component after all tab display
 require('windline').setup({
+tabline ={
   tab_end = {
         { '%=', { 'NormalFg', 'NormalBg' } },
         {
@@ -94,7 +95,7 @@ require('windline').setup({
             end,
             { 'red', 'NormalBg' },
         },
-  }
+  }}
 })
 ```
 
