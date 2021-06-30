@@ -95,3 +95,16 @@ local lsp_components = require('windline.components.git')
 | diff_added({show_zero=true,format="%s"})   | get diff added number   |
 | diff_changed({show_zero=true,format="%s"}) | get dfff changed number |
 | diff_removed({show_zero=true,format="%s"}) | get diff remove number  |
+## utility
+```lua
+-- Cache on buffer.
+--- it create a function then set a result of function to
+--- `vim.b.wl_file_name` it update value on BufEnter event otherwise it return
+--- value from buffer`vim.b.wl_file_name`
+local cache_utils = require('windline.cache_utils')
+
+local cache_file_name = cache_utils.cache_on_buffer('BufEnter', 'wl_file_name', function()
+
+end)
+
+```
