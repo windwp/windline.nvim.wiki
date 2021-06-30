@@ -151,3 +151,6 @@ comps.file_name = {
     },
 }
 ```
+
+you can use cache_on_buffer function on child component too. But remember it
+use a same function with a buffer_name_variable
