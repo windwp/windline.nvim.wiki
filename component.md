@@ -45,6 +45,62 @@ basic.section_y = {
     end,
 }
  ```
+
+## utility
+
+If you have a complex function please use that function with cache_on_buffer
+
+```lua
+-- Cache on buffer.
+--- it create a function then set a result of function to
+--- `vim.b.wl_file_name`.It update value on BufEnter event otherwise it return
+--- value from buffer`vim.b.wl_file_name`
+
+local cache_utils = require('windline.cache_utils')
+local cache_file_name = cache_utils.cache_on_buffer('BufEnter', 'wl_file_name', function()
+
+end)
+```
+
+**Sample**
+```lua
+--- it is a filename function It shorten the first part of
+--- pathname and the second part has a different color
+--- if you don't use cache_on_buffer it will calculate every time you change mode
+--- or redraw status line,
+comps.file_name = {
+    text = cache_utils.cache_on_buffer('BufEnter', 'wl_file_name', function()
+        print('calc file_name')
+        local path = fn.expand("%")
+        local name = fn.fnamemodify(path, ':p:t')
+        if string.match(path, '^fugitive') ~= nil then
+            name = name .. '[git]'
+            return { { name, 'git' } }
+        end
+        if path == "" or path == "./" then
+            return '[No Name]'
+        end
+        local dir = path  and fn.fnamemodify(fn.pathshorten(path), ":h:h") .. "/" or ""
+        local fname = path and fn.fnamemodify(path, ":h:t") .. "/" .. name or name
+        if dir == "./" then
+            dir = fn.fnamemodify(fname, ":h") .. "/"
+            fname = name
+        end
+        return {
+            {dir, 'dir'},
+            {fname, 'path'}
+        }
+    end),
+    hl_colors = {
+        dir = {'white_light', 'blue'},
+        path = { 'white', 'blue' },
+        git = { 'red', 'blue' },
+    },
+}
+```
+
+you can use cache_on_buffer function on child component too. But remember it
+use a same function with a buffer_name_variable
 ## Builtin component
 
 ### Basic
@@ -98,59 +154,3 @@ local lsp_components = require('windline.components.git')
 | diff_changed({show_zero=true,format="%s"}) | get diff changed number |
 | diff_removed({show_zero=true,format="%s"}) | get diff remove number  |
 
-## utility
-
-if you have a complex function please use that function with cache_on_buffer
-
-```lua
--- Cache on buffer.
---- it create a function then set a result of function to
---- `vim.b.wl_file_name`.It update value on BufEnter event otherwise it return
---- value from buffer`vim.b.wl_file_name`
-
-local cache_utils = require('windline.cache_utils')
-local cache_file_name = cache_utils.cache_on_buffer('BufEnter', 'wl_file_name', function()
-
-end)
-```
-
-**Sample**
-```lua
---- it is a very complex filename function it shorten the first part of
---- pathname and the second part has a different color
---- if you don't use cache_on_buffer it will calculate every time you change mode
---- or redraw status line,
-
-comps.file_name = {
-    text = cache_utils.cache_on_buffer('BufEnter', 'wl_file_name', function()
-        print('calc file_name')
-        local path = fn.expand("%")
-        local name = fn.fnamemodify(path, ':p:t')
-        if string.match(path, '^fugitive') ~= nil then
-            name = name .. '[git]'
-            return { { name, 'git' } }
-        end
-        if path == "" or path == "./" then
-            return '[No Name]'
-        end
-        local dir = path  and fn.fnamemodify(fn.pathshorten(path), ":h:h") .. "/" or ""
-        local fname = path and fn.fnamemodify(path, ":h:t") .. "/" .. name or name
-        if dir == "./" then
-            dir = fn.fnamemodify(fname, ":h") .. "/"
-            fname = name
-        end
-        return {
-            {dir, 'dir'},
-            {fname, 'path'}
-        }
-    end),
-    hl_colors = {
-        dir = {'white_light', 'blue'},
-        path = { 'white', 'blue' },
-        git = { 'red', 'blue' },
-    },
-}
-```
-
-you can use cache_on_buffer function on child component too. But remember it
-use a same function with a buffer_name_variable
