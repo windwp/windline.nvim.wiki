@@ -45,6 +45,43 @@ basic.section_y = {
     end,
 }
  ```
+child component highlight can be a function.
+but it need to use hl_data an return a hl_name
+
+```lua
+comps.modified = {
+    hl_colors = {
+        default = { 'white', 'red' },
+        after = { 'red', 'RightBg' },
+        before = { 'white', 'red' },
+        bg = { 'black', 'green' },
+        red = { 'red', 'black' },
+        green = { 'green', 'black' },
+    },
+    text = function()
+        return {
+            { sep.slant_right, 'before' },
+            {
+                function()
+                    if vim.bo.modified or vim.bo.modifiable == false then
+                        return ' ⬤ '
+                    end
+                    return ''
+                end,
+                function(hl_data)
+                    if vim.bo.modified then
+                        return hl_data.green
+                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
+                        return hl_data.red
+                    end
+                    return hl_data.bg
+                end,
+            },
+            { sep.slant_right, 'after' },
+        }
+    end,
+}
+```
 
 ## utility
 
@@ -100,7 +137,49 @@ comps.file_name = {
 ```
 
 you can use cache_on_buffer function on child component too. But remember it
-use a same function with a buffer_name_variable
+use a same function with a buffer_name_variable so if you pass a different function to a same 
+variable it only use a first function.
+
+## child component
+   child component can be  or a function too.
+
+```lua
+comps.modified = {
+    hl_colors = {
+        default = { 'white', 'red' },
+        before = { 'white', 'red' },
+        after = { 'white', 'red' },
+        bg = { 'black', 'green' },
+        red = { 'red', 'black' },
+        green = { 'green', 'black' },
+    },
+    text = function()
+        return {
+            { sep_ani, 'before' },
+            {
+                function()
+                    if vim.bo.modified or vim.bo.modifiable == false then
+                        return ' ⬤ '
+                    end
+                    return ''
+                end,
+                function(hl_data)
+                    if vim.bo.modified then
+                        return hl_data.green
+                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
+                        return hl_data.red
+                    end
+                    return hl_data.bg
+                end,
+            },
+            { sep.slant_right, 'after' },
+        }
+    end
+}
+
+
+```
+
 ## Builtin component
 
 ### Basic
