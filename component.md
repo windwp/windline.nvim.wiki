@@ -45,43 +45,7 @@ basic.section_y = {
     end,
 }
  ```
-child component highlight can be a function.
-but it need to use hl_data an return a hl_name
 
-```lua
-comps.modified = {
-    hl_colors = {
-        default = { 'white', 'red' },
-        after = { 'red', 'RightBg' },
-        before = { 'white', 'red' },
-        bg = { 'black', 'green' },
-        red = { 'red', 'black' },
-        green = { 'green', 'black' },
-    },
-    text = function()
-        return {
-            { sep.slant_right, 'before' },
-            {
-                function()
-                    if vim.bo.modified or vim.bo.modifiable == false then
-                        return ' ⬤ '
-                    end
-                    return ''
-                end,
-                function(hl_data)
-                    if vim.bo.modified then
-                        return hl_data.green
-                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
-                        return hl_data.red
-                    end
-                    return hl_data.bg
-                end,
-            },
-            { sep.slant_right, 'after' },
-        }
-    end,
-}
-```
 
 ## utility
 
@@ -141,7 +105,7 @@ use a same function with a buffer_name_variable so if you pass a different funct
 variable it only use a first function.
 
 ## child component
-   child component can be  or a function too.
+   child component can be a function too.
 
 ```lua
 comps.modified = {
@@ -177,6 +141,43 @@ comps.modified = {
     end
 }
 
+child component highlight can be a function.
+but it need to use hl_data an return a hl_name
+
+```lua
+comps.modified = {
+    hl_colors = {
+        default = { 'white', 'red' },
+        after = { 'red', 'RightBg' },
+        before = { 'white', 'red' },
+        bg = { 'black', 'green' },
+        red = { 'red', 'black' },
+        green = { 'green', 'black' },
+    },
+    text = function()
+        return {
+            { sep.slant_right, 'before' },
+            {
+                function()
+                    if vim.bo.modified or vim.bo.modifiable == false then
+                        return ' ⬤ '
+                    end
+                    return ''
+                end,
+                function(hl_data)
+                    if vim.bo.modified then
+                        return hl_data.green
+                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
+                        return hl_data.red
+                    end
+                    return hl_data.bg
+                end,
+            },
+            { sep.slant_right, 'after' },
+        }
+    end,
+}
+```
 
 ```
 
@@ -220,7 +221,7 @@ local lsp_components = require('windline.components.lsp')
 | lsp_info({show_zero=true,format="%s"})    | get lsp info number      |
 
 ### Git
-
+git component require gitsign to work.
 ```lua
 local lsp_components = require('windline.components.git')
 
