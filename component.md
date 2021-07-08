@@ -1,6 +1,6 @@
 ## Component
 
-you can define a component like this.
+you can define a component with table syntax.
 
 ```lua
 time_count = 1
@@ -27,8 +27,8 @@ local count = {
 }
 ```
 
- You can also return a list of child component . It is better way with that
- syntax
+You can also return a list of child component. It is better way with that
+syntax
 
  ```lua
 basic.section_y = {
@@ -49,14 +49,13 @@ basic.section_y = {
 
 ## utility
 
+### Cache value on buffer
 If you have a complex function please use that function with cache_on_buffer
 
 ```lua
--- Cache on buffer.
 --- it create a function then set a result of function to
 --- `vim.b.wl_file_name`.It update value on BufEnter event otherwise it return
 --- value from buffer`vim.b.wl_file_name`
-
 local cache_utils = require('windline.cache_utils')
 local cache_file_name = cache_utils.cache_on_buffer('BufEnter', 'wl_file_name', function()
 
@@ -101,9 +100,48 @@ comps.file_name = {
 ```
 
 you can use cache_on_buffer function on child component too. But remember it
-use a same function with a buffer_name_variable so if you pass a different function to a same 
-variable it only use a first function.
+use a same function with a buffer_name_variable so if you send a different function to a same
+variable name it only use a first function.
 
+## job utils
+
+it run a sytem command a get a result to display on statusline. when command is
+running it use an animation libary to display loading spinner
+
+```lua
+local job_utils = require('wlanimation.components.job')
+local job_interval = {
+    hl_colors = hl_list.Black,
+    text = job_utils.job_interval(
+        'sleep 10', -- it use uv.spawn so you can't use pipe on command
+        3000,-- interval miliseconds
+        'job_inerval', -- a unique name for job
+        function(data)
+
+            if data.is_load then
+                return 'interval ' .. data.loading_text
+            end
+            return 'interval done ' .. (data.data or '')
+        end
+    ),
+}
+
+local job = {
+     hl_colors = hl_list.Black,
+     text = job_utils.job_event(
+         'sleep 10',
+         'BufEnter', -- re run command on BufEnter event
+         'job_enter',
+         function(data)
+            if data.is_load then
+                return 'event ' .. data.loading_text
+            end
+            return 'bufenter done ' .. (data.data or '')
+         end
+     ),
+ }
+
+```
 ## child component
    child component can be a function too.
 
@@ -179,14 +217,15 @@ comps.modified = {
 }
 ```
 
-```
-
 ## Builtin component
 
 ### Basic
+
 ```lua
+
 local basic_components = require('windline.components.basic')
 ```
+
 | Component                                | Usage                                          |
 |------------------------------------------|------------------------------------------------|
 | divider                                  | %= use to algin status                         |
