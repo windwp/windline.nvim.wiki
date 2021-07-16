@@ -238,8 +238,9 @@ local basic_components = require('windline.components.basic')
 | cache_file_type                          | same of file type but it cache value on buffer |
 | file_size()                              | get file size                                  |
 | cache_file_size                          | same of file size but it cache value on buffer |
-| file_icon()                              | get file icon                                  |
-| cache_file_icon                          | same of file icon but it cache value on buffer |
+| file_icon                                | get file icon                                  |
+|   ({default='',hl_colors={'red','blue'}) |                                                |
+| cache_file_icon()                        | same of file icon but it cache value on buffer |
 | file_format()                            | get file format                                |
 | file_modified()                          | get file modified                              |
 
