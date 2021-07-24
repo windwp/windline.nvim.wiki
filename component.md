@@ -100,8 +100,11 @@ comps.file_name = {
 ```
 
 you can use cache_on_buffer function on child component too. But remember it
-use a same function with a buffer_name_variable so if you send a different function to a same
+use the same function with a buffer_name_variable so if you send a different function with the same
 variable name it only use a first function.
+
+the performance is huge improved  if you use a cache version
+sample  render statusline 1000 time with file_size(0.22s) vs cache_file_size(0.03s)
 
 ## job utils
 
