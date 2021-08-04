@@ -17,3 +17,4 @@ Welcome to the windline.nvim wiki!
 ![demo_wave](screenshot/demo_wave.gif)
 ![demo_swap](screenshot/demo_swap.gif)
 ![demo_swap](screenshot/demo_swap_3.gif)
+![demo_wind](screenshot/windline-notify.gif)
