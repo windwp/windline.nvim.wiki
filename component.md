@@ -181,9 +181,10 @@ comps.modified = {
         }
     end
 }
+```
 
 child component highlight can be a function.
-but it need to use hl_data an return a hl_name
+but it needs to use hl_data and return a hl_name
 
 ```lua
 comps.modified = {
