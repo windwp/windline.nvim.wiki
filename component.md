@@ -27,7 +27,7 @@ local count = {
 }
 ```
 
-You can also return a list of child component. It is better way with that
+You can also return a list of the child components. It is a better way with that
 syntax
 
  ```lua
@@ -99,17 +99,17 @@ comps.file_name = {
 }
 ```
 
-you can use cache_on_buffer function on child component too. But remember it
+you can use the cache_on_buffer function on the child component too. But remember it
 use the same function with a buffer_name_variable so if you send a different function with the same
-variable name it only use a first function.
+variable name only uses the first function.
 
 the performance is huge improved  if you use a cache version
 sample  render statusline 1000 time with file_size(0.22s) vs cache_file_size(0.03s)
 
 ## job utils
 
-it run a sytem command a get a result to display on statusline. when command is
-running it use an animation libary to display loading spinner
+it runs a system command a gets a result to display on status line. when command is
+running it uses an animation library to display a loading spinner
 
 ```lua
 local job_utils = require('wlanimation.components.job')
