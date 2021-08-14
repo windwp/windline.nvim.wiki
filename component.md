@@ -267,7 +267,7 @@ local lsp_components = require('windline.components.lsp')
 ### Git
 git component require gitsign to work.
 ```lua
-local lsp_components = require('windline.components.git')
+local git_components = require('windline.components.git')
 
 ```
 | Usage                                      | KEY                     |
