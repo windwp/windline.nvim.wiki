@@ -105,6 +105,7 @@ variable name only uses the first function.
 
 the performance is huge improved  if you use a cache version
 sample  render statusline 1000 time with file_size(0.22s) vs cache_file_size(0.03s)
+you can run `:WindLineBenchmark` to test it render 10.000 time
 
 ## job utils
 
