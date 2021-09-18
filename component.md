@@ -1,34 +1,5 @@
 ## Component
-
-you can define a component with table syntax.
-
-```lua
-time_count = 1
-
-local count = {
-  hl_colors = {
-     countRed     = {'black', 'red'},
-     countGreen  = {'black', 'green'}
-  },
-  hl = function(hl_colors)
-      -- a hl function change the highlight color of text
-      if time_count > 50 then
-        return hl_colors.countRed
-      end
-      return hl_colors.countGreen
-  end,
-  text = function(bufnr)
-    time_count = time_count + 1
-    if time_count > 99 then
-      time_count = 1
-    end
-    return ' ' .. vim.fn.strftime("%H:%M:%S") .. ' '
-  end,
-}
-```
-
-You can also return a list of the child components. It is a better way with that
-syntax
+You can  return a list of the child components.
 
  ```lua
 basic.section_y = {
@@ -46,7 +17,108 @@ basic.section_y = {
 }
  ```
 
+## child component
+   child component can be a function too.
 
+```lua
+comps.modified = {
+    hl_colors = {
+        default = { 'white', 'red' },
+        before = { 'white', 'red' },
+        after = { 'white', 'red' },
+        bg = { 'black', 'green' },
+        red = { 'red', 'black' },
+        green = { 'green', 'black' },
+    },
+    text = function()
+        return {
+            { sep_ani, 'before' },
+            {
+                function()
+                    if vim.bo.modified or vim.bo.modifiable == false then
+                        return ' ⬤ '
+                    end
+                    return ''
+                end,
+                function(hl_data)
+                    if vim.bo.modified then
+                        return hl_data.green
+                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
+                        return hl_data.red
+                    end
+                    return hl_data.bg
+                end,
+            },
+            { sep.slant_right, 'after' },
+        }
+    end
+}
+```
+
+child component highlight can be a function.
+but it needs to use hl_data and return a hl_name
+
+```lua
+comps.modified = {
+    hl_colors = {
+        default = { 'white', 'red' },
+        after = { 'red', 'RightBg' },
+        before = { 'white', 'red' },
+        bg = { 'black', 'green' },
+        red = { 'red', 'black' },
+        green = { 'green', 'black' },
+    },
+    text = function()
+        return {
+            { sep.slant_right, 'before' },
+            {
+                function()
+                    if vim.bo.modified or vim.bo.modifiable == false then
+                        return ' ⬤ '
+                    end
+                    return ''
+                end,
+                function(hl_data)
+                    if vim.bo.modified then
+                        return hl_data.green
+                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
+                        return hl_data.red
+                    end
+                    return hl_data.bg
+                end,
+            },
+            { sep.slant_right, 'after' },
+        }
+    end,
+}
+```
+
+## add or remove component
+```lua
+local windline = require('windline')
+  windline.add_component({
+      name = 'test',
+      hl_colors = {
+          red = { 'red', 'NormalBg' },
+      },
+      text = function()
+          return {
+              { '🧛 ', 'red' },
+              { 'new component', 'red' },
+          }
+      end,
+  }, {
+      filetype = 'default',
+      -- it will add a new component before git component
+      -- you can use and index number
+      position = 'git',
+      -- if you want to add on inactive component
+      --kind ='inactive',
+  })
+  windline.remove_component({ name = 'test', filetype = 'default' })
+```
+[sample](https://github.com/windwp/windline.nvim/blob/master/lua/wlsample/test_add_component.lua)
+- press `<leader>x` to add a new component or `<leader>z` to remove component
 ## utility
 
 ### Cache value on buffer
@@ -144,82 +216,6 @@ local job = {
          end
      ),
  }
-
-```
-## child component
-   child component can be a function too.
-
-```lua
-comps.modified = {
-    hl_colors = {
-        default = { 'white', 'red' },
-        before = { 'white', 'red' },
-        after = { 'white', 'red' },
-        bg = { 'black', 'green' },
-        red = { 'red', 'black' },
-        green = { 'green', 'black' },
-    },
-    text = function()
-        return {
-            { sep_ani, 'before' },
-            {
-                function()
-                    if vim.bo.modified or vim.bo.modifiable == false then
-                        return ' ⬤ '
-                    end
-                    return ''
-                end,
-                function(hl_data)
-                    if vim.bo.modified then
-                        return hl_data.green
-                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
-                        return hl_data.red
-                    end
-                    return hl_data.bg
-                end,
-            },
-            { sep.slant_right, 'after' },
-        }
-    end
-}
-```
-
-child component highlight can be a function.
-but it needs to use hl_data and return a hl_name
-
-```lua
-comps.modified = {
-    hl_colors = {
-        default = { 'white', 'red' },
-        after = { 'red', 'RightBg' },
-        before = { 'white', 'red' },
-        bg = { 'black', 'green' },
-        red = { 'red', 'black' },
-        green = { 'green', 'black' },
-    },
-    text = function()
-        return {
-            { sep.slant_right, 'before' },
-            {
-                function()
-                    if vim.bo.modified or vim.bo.modifiable == false then
-                        return ' ⬤ '
-                    end
-                    return ''
-                end,
-                function(hl_data)
-                    if vim.bo.modified then
-                        return hl_data.green
-                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
-                        return hl_data.red
-                    end
-                    return hl_data.bg
-                end,
-            },
-            { sep.slant_right, 'after' },
-        }
-    end,
-}
 ```
 
 ## Builtin component
