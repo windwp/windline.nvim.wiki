@@ -94,6 +94,8 @@ comps.modified = {
 ```
 
 ## add or remove component
+ It make you can add some cool animation to your statusline when you press a key
+ or some event happen.
 ```lua
 local windline = require('windline')
   windline.add_component({
@@ -118,7 +120,10 @@ local windline = require('windline')
   windline.remove_component({ name = 'test', filetype = 'default' })
 ```
 [sample](https://github.com/windwp/windline.nvim/blob/master/lua/wlsample/test_add_component.lua)
-- press `<leader>x` to add a new component or `<leader>z` to remove component
+```lua
+-- press `<leader>x` to add a new component or `<leader>z` to remove component
+require('wlsample.test_add_component')
+```
 ## utility
 
 ### Cache value on buffer
