@@ -1,0 +1,41 @@
+##Issue
+
+* if you open another tabpage and you close the last window by command `:quit or :bdelete` .
+  it will thorw error so you need to change it to use  `:Wquit and :Wbdelete`.'
+
+  issue https://github.com/neovim/neovim/issues/11440 i
+* a floating window can overlap some messages from  command line mode
+
+
+## config
+```lua
+-- call it after you setup windline.
+require('wlfloatline').setup()
+
+-- default config
+require('wlfloatline').setup({
+    interval = 300,
+    ui = {
+        active_char = '▁',
+        active_color = 'blue',
+        active_hl = nil,
+    },
+    skip_filetypes = {
+        'NvimTree',
+        'lir',
+    },
+})
+```
+## override the default statusline
+create a custom floaltline config for filetype floatline.
+```lua
+local floatline_active = {
+    filetypes = { 'floatline' },
+    active = {
+        {'%F',{"red","blue"}},
+        {'%=',{"red","blue"}}
+    },
+}
+-- add this on windline.setup() or add add_status()
+ 
+```
