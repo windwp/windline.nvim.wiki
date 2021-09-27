@@ -26,7 +26,7 @@ require('wlfloatline').setup({
     },
 })
 ```
-## override the default statusline
+## override the default active
 create a custom floaltline config for filetype floatline.
 ```lua
 local floatline_active = {
