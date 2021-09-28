@@ -3,8 +3,8 @@
 * use luv(vim.loop) to continue render and highlight by extmark.
 
 It work on
-[x] vimresize 
-[x] tab page
+- [x] vimresize 
+- [x] tab page
 
 ## Issue
 
