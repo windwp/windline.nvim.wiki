@@ -16,7 +16,7 @@ It work on
 * a floating window can overlap some messages from  command line mode
 
 * performance is good but it is not faster than the default status line if you run some animation you will see that. 
-try using `lua require('airline_anim');`
+try using `lua require('wlsample.airline_anim');`
  
 
 ## config
