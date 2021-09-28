@@ -1,4 +1,4 @@
-## how I do that
+## How I do that
 * create a floating window on bottom
 * use luv(vim.loop) to continue render and highlight by extmark.
 
