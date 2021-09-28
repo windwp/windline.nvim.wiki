@@ -1,4 +1,12 @@
-##Issue
+## how I do that
+* create a floating window on bottom
+* use luv(vim.loop) to continue render and highlight by extmark.
+
+It work on
+[x] vimresize 
+[x] tab page
+
+## Issue
 
 * if you open another tabpage and you close the last window by command `:quit or :bdelete` .
   it will thorw error so you need to change it to use  `:Wquit and :Wbdelete`.'
@@ -6,6 +14,7 @@
   issue https://github.com/neovim/neovim/issues/11440 i
 * a floating window can overlap some messages from  command line mode
 
+ 
 
 ## config
 ```lua
@@ -26,7 +35,7 @@ require('wlfloatline').setup({
     },
 })
 ```
-## override the default active
+## override the default active when use floatline.
 create a custom floaltline config for filetype floatline.
 ```lua
 local floatline_active = {
