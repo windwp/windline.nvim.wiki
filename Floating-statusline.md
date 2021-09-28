@@ -8,10 +8,10 @@ It work on
 
 ## Issue
 
-* if you open another tabpage and you close the last window by command `:quit or :bdelete` .
+* if you open another tabpage and you close the last window by command `:quit  or :bdelete :close` .
   it will thorw error so you need to change it to use  `:Wquit and :Wbdelete`.'
 
-  issue https://github.com/neovim/neovim/issues/11440 i
+  issue https://github.com/neovim/neovim/issues/11440 it will not happen if that issue is fixed
 * a floating window can overlap some messages from  command line mode
 
  
