@@ -1,6 +1,6 @@
 ## How I do that
 * create a floating window on bottom
-* use luv(vim.loop) to continue render and highlight by extmark.
+* use luv(vim.loop) to update text and highlight by extmark.
 
 It work on
 - [x] vimresize 
@@ -14,6 +14,8 @@ It work on
   issue https://github.com/neovim/neovim/issues/11440 it will not happen if that issue is fixed
 * a floating window can overlap some messages from  command line mode
 
+* performance is good but it is not faster than the default status line if you run some animation you will see that. 
+try using `lua require('airline_anim');`
  
 
 ## config
@@ -35,6 +37,7 @@ require('wlfloatline').setup({
     },
 })
 ```
+
 ## override the default active when use floatline.
 create a custom floaltline config for filetype floatline.
 ```lua
