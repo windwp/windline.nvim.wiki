@@ -1,4 +1,5 @@
-## How I do that
+## How do I do that?
+
 * create a floating window on bottom
 * use luv(vim.loop) to update text and highlight by extmark.
 
