@@ -1,11 +1,13 @@
 ## Component
-You can  return a list of the child components.
+
+You can return a list of the child components.
 
  ```lua
 basic.section_y = {
     hl_colors = airline_colors.b,
-    text = function()
-        if check_width() then
+    text = function(bufnr,winid,width,is_float)
+       -- is_float is check it use on floating window statusline
+        if width>100 then
             return {
                 { sep.left_filled, state.mode[2] .. 'Sep' },
                 { b_components.file_type({ icon = true }), state.mode[2] },
