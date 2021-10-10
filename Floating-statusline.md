@@ -10,13 +10,10 @@ It work on
 ## Issue
 
 * if you open another tabpage and you close the last window by command `:quit  or :bdelete :close` .
-  it will throw error so you need to change  to use command `:Wquit and :Wbdelete`.'
+  it will throw an error so you need to change to use command `:Wquit and :Wbdelete`.'
 
   issue https://github.com/neovim/neovim/issues/11440 it will not happen if that issue is fixed
 * a floating window can overlap some messages from  command line mode
-
-* performance is good but it is not faster than the default status line if you run some animation you will see that. 
-try using `lua require('wlsample.airline_anim');`
  
 
 ## config
