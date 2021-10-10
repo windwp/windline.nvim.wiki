@@ -33,6 +33,8 @@ require('wlfloatline').setup({
         'NvimTree',
         'lir',
     },
+   -- by default it skip all floating window but you can change it
+    floating_show_filetypes={}
 })
 ```
 
