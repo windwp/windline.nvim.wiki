@@ -252,7 +252,27 @@ local basic_components = require('windline.components.basic')
 | file_format()                            | get file format                                |
 | file_modified()                          | get file modified                              |
 
+- cache_file_icon()  
+can return a text or a table if you use hl_colors
 
+```lua
+local icon_comp = b_components.cache_file_icon({ default = '', hl_colors = {'white','black_light'} })
+basic.file = {
+    hl_colors = {
+        default = { 'white', 'black_light' },
+    },
+    text = function(bufnr)
+        return {
+             -- return a text
+            {b_components.cache_file_icon({ default = '' }), 'default'},
+             -- return a table
+            icon_comp(bufnr),
+        }
+    end,
+}
+```
+https://github.com/windwp/windline.nvim/blob/master/lua/wlsample/bubble.lua
+https://github.com/windwp/windline.nvim/blob/master/lua/wlsample/bubble2.lua#L73
 ### Lsp
 
 ```lua
