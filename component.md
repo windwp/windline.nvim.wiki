@@ -57,44 +57,6 @@ comps.modified = {
 }
 ```
 
-child component highlight can be a function.
-but it needs to use hl_data and return a hl_name
-
-```lua
-comps.modified = {
-    hl_colors = {
-        default = { 'white', 'red' },
-        after = { 'red', 'RightBg' },
-        before = { 'white', 'red' },
-        bg = { 'black', 'green' },
-        red = { 'red', 'black' },
-        green = { 'green', 'black' },
-    },
-    text = function()
-        return {
-            { sep.slant_right, 'before' },
-            {
-                function()
-                    if vim.bo.modified or vim.bo.modifiable == false then
-                        return ' ⬤ '
-                    end
-                    return ''
-                end,
-                function(hl_data)
-                    if vim.bo.modified then
-                        return hl_data.green
-                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
-                        return hl_data.red
-                    end
-                    return hl_data.bg
-                end,
-            },
-            { sep.slant_right, 'after' },
-        }
-    end,
-}
-```
-
 ## add or remove component
  It make you can add some cool animation to your statusline when you press a key
  or some event happen.
