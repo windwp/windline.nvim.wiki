@@ -14,7 +14,8 @@ It work on
 
   issue https://github.com/neovim/neovim/issues/11440 it will not happen if that issue is fixed.
 
-  You can build neovim with that PR that make it remove this issue https://github.com/neovim/neovim/pull/14387
+  You can build neovim with this PR https://github.com/neovim/neovim/pull/14387
+  to remove this issue
 
 - a floating window can overlap some messages from  command line mode
  
