@@ -176,7 +176,7 @@ local basic_components = require('windline.components.basic')
 | file_modified()                          | get file modified                              |
 
 - cache_file_icon()  
-can return a text or a table if you use hl_colors
+can return a string or a table if you use hl_colors
 
 ```lua
 local icon_comp = b_components.cache_file_icon({ default = '', hl_colors = {'white','black_light'} })
@@ -186,7 +186,7 @@ basic.file = {
     },
     text = function(bufnr)
         return {
-             -- return a text
+             -- return a string
             {b_components.cache_file_icon({ default = '' }), 'default'},
              -- return a table
             icon_comp(bufnr),
