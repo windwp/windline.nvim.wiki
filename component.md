@@ -1,64 +1,54 @@
+
 ## Component
 
 You can return a list of the child components.
 
- ```lua
-basic.section_y = {
-    hl_colors = airline_colors.b,
-    text = function(bufnr,winid,width,is_float)
-       -- is_float is check it use on floating window statusline
-        if width>100 then
+child component have 2 fields
+- First field can be a string or function to get a text display on statusline
+- Second field return a highlight use to highlight
+   - second field can be a key **string** from `hl_colors` table
+   - second field can be a **function** return a text color need to use in
+   `hl_colors`
+   - second field can be a **table** It create new highlight with format { fg, bg, style}
+   - second field can be a vim highlight group
+
+```lua
+basic.section = {
+    hl_colors = {
+        default={'white','black'},
+        red_text = {'red', 'blue'}
+    },
+    text = function(bufnr, winid, width)
+        if width>10 then
             return {
-                { sep.left_filled, state.mode[2] .. 'Sep' },
-                { b_components.file_type({ icon = true }), state.mode[2] },
-                { ' ', '' },
+                { ' highlight is a text', 'red_text' },
+                -- red_text define in hl_colors
+
+                { ' function highlight ',function()
+                    -- red_text define in hl_colors
+                    return 'red_text'
+                end},
+
+                { ' search ', 'IncSearch' },-- IncSearch is a vim highlight group name
+
+                { function() return 'function text'end, {'yellow','black'} },
+
+                { 'highlight is a table', {'green', 'black','bold'} },
+
+                { ' green and blue text ', {'', 'blue','bold'} },
+                -- it have same foreground yellow with the previous component
+
+                { ' red and blue text ', {'red', '','bold'} },
+                -- it have same foreground blue with the previous
             }
         end
-        return { { sep.left_filled, state.mode[2] .. 'Sep' } }
+        return ''
     end,
 }
  ```
 
-## child component
-   child component can be a function too.
-
-```lua
-comps.modified = {
-    hl_colors = {
-        default = { 'white', 'red' },
-        before = { 'white', 'red' },
-        after = { 'white', 'red' },
-        bg = { 'black', 'green' },
-        red = { 'red', 'black' },
-        green = { 'green', 'black' },
-    },
-    text = function()
-        return {
-            { sep_ani, 'before' },
-            {
-                function()
-                    if vim.bo.modified or vim.bo.modifiable == false then
-                        return ' ⬤ '
-                    end
-                    return ''
-                end,
-                function(hl_data)
-                    if vim.bo.modified then
-                        return hl_data.green
-                    elseif vim.bo.modifiable == false or vim.bo.readonly == true then
-                        return hl_data.red
-                    end
-                    return hl_data.bg
-                end,
-            },
-            { sep.slant_right, 'after' },
-        }
-    end
-}
-```
-
 ## add or remove component
- It make you can add some cool animation to your statusline when you press a key
+ It make you can add some component  to your statusline when you press a key
  or some event happen.
 ```lua
 local windline = require('windline')
@@ -148,6 +138,7 @@ the performance is huge improved  if you use a cache version
 sample  render statusline 1000 time with file_size(0.22s) vs cache_file_size(0.03s)
 you can run `:WindLineBenchmark` to test it render 10.000 time
 
+
 ## Builtin component
 
 ### Basic
@@ -175,8 +166,7 @@ local basic_components = require('windline.components.basic')
 | file_format()                            | get file format                                |
 | file_modified()                          | get file modified                              |
 
-- cache_file_icon()  
-can return a string or a table if you use hl_colors
+- cache_file_icon() can return a string or a table if you add hl_colors
 
 ```lua
 local icon_comp = b_components.cache_file_icon({ default = '', hl_colors = {'white','black_light'} })
@@ -211,7 +201,9 @@ local lsp_components = require('windline.components.lsp')
 | lsp_info({show_zero=true,format="%s"})    | get lsp info number      |
 
 ### Git
-git component require gitsign to work.
+
+git component require gitsign.nvim to work.
+
 ```lua
 local git_components = require('windline.components.git')
 
@@ -224,3 +216,12 @@ local git_components = require('windline.components.git')
 | diff_changed({show_zero=true,format="%s"}) | get diff changed number |
 | diff_removed({show_zero=true,format="%s"}) | get diff remove number  |
 
+### Git_rev
+
+```lua
+local git_rev = require('windline.components.git')
+
+```
+| Usage                                      | KEY                                        |
+|--------------------------------------------|--------------------------------------------|
+| git_rev({format=" ⇡%s⇣%s",interval=10000}) | get different commit from HEAD to upstream |
