@@ -194,8 +194,7 @@ basic.file = {
     end,
 }
 ```
-https://github.com/windwp/windline.nvim/blob/master/lua/wlsample/bubble.lua
-https://github.com/windwp/windline.nvim/blob/master/lua/wlsample/bubble2.lua#L73
+
 ### Lsp
 
 ```lua
