@@ -148,45 +148,6 @@ the performance is huge improved  if you use a cache version
 sample  render statusline 1000 time with file_size(0.22s) vs cache_file_size(0.03s)
 you can run `:WindLineBenchmark` to test it render 10.000 time
 
-## job utils
-
-it runs a system command a gets a result to display on status line. when command is
-running it uses an animation library to display a loading spinner
-
-```lua
-local job_utils = require('wlanimation.components.job')
-local job_interval = {
-    hl_colors = hl_list.Black,
-    text = job_utils.job_interval(
-        'sleep 10', -- it use uv.spawn so you can't use pipe on command
-        3000,-- interval miliseconds
-        'job_inerval', -- a unique name for job
-        function(data)
-
-            if data.is_load then
-                return 'interval ' .. data.loading_text
-            end
-            return 'interval done ' .. (data.data or '')
-        end
-    ),
-}
-
-local job = {
-     hl_colors = hl_list.Black,
-     text = job_utils.job_event(
-         'sleep 10',
-         'BufEnter', -- re run command on BufEnter event
-         'job_enter',
-         function(data)
-            if data.is_load then
-                return 'event ' .. data.loading_text
-            end
-            return 'bufenter done ' .. (data.data or '')
-         end
-     ),
- }
-```
-
 ## Builtin component
 
 ### Basic
