@@ -71,8 +71,8 @@ local windline = require('windline')
       -- if you want to add on inactive component
       --kind ='inactive',
       autocmd=false,
-      -- set it = true mean when you are on custom filetype component will add to the default statusline then remove after you move 
-      -- out of that filetype
+      -- set it = true mean when you are on custom filetype component will add to the default statusline
+      -- then remove after you leave that filetype
  
   })
   windline.remove_component({ name = 'test', filetype = 'default' })
