@@ -22,7 +22,7 @@ basic.section = {
         if width>10 then
             return {
                 { ' highlight is a text', 'red_text' },
-                -- red_text define in hl_colors
+                -- red_text define in hl_colors. it is a fastest method and it doesn't need to calculate on redraw event
 
                 { ' function highlight ',function()
                     -- red_text define in hl_colors
