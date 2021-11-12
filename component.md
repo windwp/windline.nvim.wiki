@@ -43,10 +43,10 @@ basic.section = {
                 { 'highlight is a table', {'green', 'black','bold'} },
 
                 { ' green and blue text ', {'', 'blue','bold'} },
-                -- it have same foreground yellow with the previous component
+                -- It have same foreground yellow with the previous component
 
                 { ' red and blue text ', {'red', '','bold'} },
-                -- it have same foreground blue with the previous
+                -- It have same foreground blue with the previous
             }
         end
         return ''
