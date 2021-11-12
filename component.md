@@ -12,6 +12,12 @@ child component have 2 fields
    - second field can be a **table** It create new highlight with format { fg, bg, style}
    - second field can be a vim highlight group
 
+
+**Please never do anything complex or run an system command inside a text function.**
+**you can move it outside a text function or use a cache component.**
+_If you use a require inside a text function  you should move it outside that and put it on top of config file._
+
+
 ```lua
 basic.section = {
     hl_colors = {
@@ -46,6 +52,8 @@ basic.section = {
     end,
 }
  ```
+
+
 
 ## add or remove component
  It make you can add some component  to your statusline when you press a key
