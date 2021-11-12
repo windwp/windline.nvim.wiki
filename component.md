@@ -232,7 +232,7 @@ local git_components = require('windline.components.git')
 ### Git_rev
 
 ```lua
-local git_rev = require('windline.components.git')
+local git_rev = require('windline.components.git_rev')
 
 ```
 | Usage                                      | KEY                                        |
