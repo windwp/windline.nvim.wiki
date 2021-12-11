@@ -19,7 +19,7 @@ It work on
 
 - a floating window can overlap some messages from  command line mode
  
-- [nvim tree issue ](https://github.com/windwp/windline.nvim/issues/21)
+- [nvim tree issue ](https://github.com/windwp/windline.nvim/issues/21#issuecomment-953386547)
 
 ## config
 ```lua
