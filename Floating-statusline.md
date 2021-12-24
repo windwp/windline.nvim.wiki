@@ -51,6 +51,7 @@ local floatline_active = {
         {'%F',{"red","blue"}},
         {'%=',{"red","blue"}}
     },
+
 }
 -- add this on windline.setup() or add add_status()
  
