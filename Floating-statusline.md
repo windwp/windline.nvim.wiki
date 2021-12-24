@@ -58,7 +58,7 @@ local floatline_active = {
 ```
 
 ## make floating window display on statusline
-
+```lua
 local markdown = {
     filetypes = { 'markdown' },
     active = default.active,
@@ -67,4 +67,4 @@ local markdown = {
      -- display both on floatline and default statusline ( you will have 2 statusline on that filetype).
     floatline_show_both = false,
 }
-
+```
