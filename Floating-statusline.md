@@ -56,3 +56,15 @@ local floatline_active = {
 -- add this on windline.setup() or add add_status()
  
 ```
+
+## make floating window display on statusline
+
+local markdown = {
+    filetypes = { 'markdown' },
+    active = default.active,
+    -- display statusline to that filetype.If that filetype on floating window
+    floatline_show_float = true,
+     -- display both on floatline and default statusline ( you will have 2 statusline on that filetype).
+    floatline_show_both = false,
+}
+
