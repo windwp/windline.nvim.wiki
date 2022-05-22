@@ -1,5 +1,5 @@
 ### Click on main component
-
+```lua
 basic.click_test = {
     text = function ()
         return "Click me"
@@ -8,7 +8,7 @@ basic.click_test = {
         print("Do click")
     end
 }
-
+```
 
 ### click on child component
 you need to wrap it on function make_click and choose a unique name.
