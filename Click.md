@@ -15,6 +15,7 @@ you need to wrap it on function make_click and choose a unique name.
 
 
 ```lua
+local windline = require('windline')
 local language = 'EN'
 basic.language = {
     text = function()
