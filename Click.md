@@ -13,7 +13,28 @@ basic.click_test = {
 ### click on child component
 you need to wrap it on function make_click and choose a unique name.
 
+```lua
+local windline = require('windline')
+local language = 'EN'
 
+local click_change_language = windline.make_click('change_language', function()
+    language = language == 'EN' and 'US' or 'EN'
+end)
+
+basic.language = {
+    text = function()
+        return {
+            { 'LANG: ', '' },
+            {
+                language,
+                '',
+                click_change_language,
+            },
+        }
+    end,
+}
+```
+or you can do this
 ```lua
 local windline = require('windline')
 local language = 'EN'
@@ -31,9 +52,6 @@ basic.language = {
         }
     end,
 }
-
 ```
 
-**why?**
-you know child component is make on runtime when status redraw and call text() function.
-It need a unique name to identity that function so I will not recreate that index too many time.
+the first version have better performance. it reduce the complex of `text` function because child component is create on runtime .
