@@ -1,4 +1,4 @@
-just create a new statusline with file types winbar and that on setup function or call function add_status
+just create a new statusline with file types winbar then add that to a setup function
 
 
 ```lua
