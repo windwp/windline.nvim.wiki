@@ -25,7 +25,7 @@ just create a new statusline with file types winbar then add that to a setup fun
                 { 'white', 'InactiveBg' },
             },
         },
-        --- enable=function(bufnr,winid){ return true} a function to disable winbar on some window or filetype
+        --- enable=function(bufnr,winid)  return true end --a function to disable winbar on some window or filetype
     }
     
     windline.add_status(winbar)
