@@ -177,7 +177,7 @@ local basic_components = require('windline.components.basic')
 |   ({default='',hl_colors={'red','blue'}) |                                                |
 | cache_file_icon()                        | same of file icon but it cache value on buffer |
 | file_format()                            | get file format                                |
-| file_modified(icon, is_local_buffer)      | get file modified                              |
+| file_modified(icon, is_local_buffer)     | get file modified                              |
 
 - cache_file_icon() can return a string or a table if you add hl_colors
 
