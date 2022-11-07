@@ -233,8 +233,11 @@ local git_components = require('windline.components.git')
 
 ```lua
 local git_rev = require('windline.components.git_rev')
-
+git_rev.git_rev()
 ```
 | Usage                                      | KEY                                        |
 |--------------------------------------------|--------------------------------------------|
 | git_rev({format=" ⇡%s⇣%s",interval=10000}) | get different commit from HEAD to upstream |
+
+you can swap position by `git_rev.git_rev(format_index = { 1, 2 }, format = ' %s⇣%s⇡ '),`
+
