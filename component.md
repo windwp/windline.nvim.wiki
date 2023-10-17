@@ -197,6 +197,13 @@ basic.file = {
     end,
 }
 ```
+### vim
+
+| Usage           | KEY                                               |
+|-----------------|---------------------------------------------------|
+| selection_count | count the text on selection (work on visual mode) |
+| search_count    | count the search match                            |
+
 
 ### Lsp
 
@@ -240,4 +247,3 @@ git_rev.git_rev()
 | git_rev({format=" ⇡%s⇣%s",interval=10000}) | get different commit from HEAD to upstream |
 
 you can swap position by `git_rev.git_rev(format_index = { 1, 2 }, format = ' %s⇣%s⇡ '),`
-
